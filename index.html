@@ -38,7 +38,7 @@ h1{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-.05em
 #motion,.round{border:1px solid #ffffff85;border-radius:40px;padding:0 18px;gap:10px;background:#07121088}
 #motion:hover,.round:hover,.outline:hover{background:#fff;color:#111}
 #motion i{font-style:normal;font-weight:bold}
-article{padding:6vh 0;animation:lift .9s both}
+article{padding:6vh 0}
 @keyframes lift{from{opacity:0;transform:translateY(25px)}}
 .label,.count,.foot,small{font:12px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:.11em}
 .label{display:flex;align-items:center;gap:14px;color:var(--accent);font-weight:bold}.label:before{content:'';width:38px;height:1px;background:currentColor}
@@ -148,23 +148,26 @@ dialog{background:#161616;color:white}
 html.opening{overflow:hidden;background:#050505}
 .opening #intro{position:fixed;inset:0;display:grid;place-items:center;z-index:1000;background:#050505;color:#fafafa;cursor:pointer;isolation:isolate;overflow:hidden}
 .opening main,.opening #story{visibility:hidden}
-.opening article,.opening .scene.active img{animation:none}
+.opening:not(.leaving) .scene.active img{animation:none}
 #intro .word{display:flex;font:700 min(20.6vw,46svh)/1.13 Arial,sans-serif;letter-spacing:-.052em;padding:0 .09em .08em 0;overflow:hidden}
 .word span{display:block;animation:letter-in .88s cubic-bezier(.16,.88,.18,1) both;animation-delay:calc(var(--n)*65ms)}
 @keyframes letter-in{from{transform:translateY(112%) rotate(9deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
 #intro .stroke{position:absolute;bottom:0;height:3px;background:white;width:100%;transform-origin:left;animation:run-line 1.85s linear both}
 @keyframes run-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #intro .skip{position:absolute;bottom:3.5vh;right:5vw;font-size:14px;color:#ccc}
+#brand{display:flex;line-height:1.13;letter-spacing:-.052em;padding:0 .09em .08em 0;color:#fafafa}
+#intro .word{transform-origin:top left;will-change:transform}
 .opening.leaving main,.opening.leaving #story{visibility:visible}
-.opening.leaving #intro{animation:curtain .75s cubic-bezier(.75,0,.2,1) both}
-.opening.leaving .word{animation:shrink .68s cubic-bezier(.6,0,.2,1) both}
-@keyframes curtain{to{clip-path:inset(0 0 100% 0)}from{clip-path:inset(0)}}
-@keyframes shrink{to{transform:scale(.7) translateY(-45%);opacity:0}}
+.opening #brand{visibility:hidden}
+.opening.leaving #intro{animation:unveil 1.05s ease-in-out both}
+.opening.leaving #intro :is(.skip,.stroke){animation:fadeOut .22s ease both}
+@keyframes unveil{0%{background:#050505}100%{background:transparent}}
+@keyframes fadeOut{to{opacity:0}}
 @media(prefers-reduced-motion:reduce){
 #intro .word span{animation:appear-soft .65s ease both}
 #intro .stroke{display:none}
-.opening.leaving .word{animation:none}
-.opening.leaving #intro{animation:appear-soft .7s ease reverse both}
+.opening.leaving #brand{visibility:visible}
+.opening.leaving #intro{animation:appear-soft .75s ease reverse both}
 @keyframes appear-soft{from{opacity:0}to{opacity:1}}
 }
 </style></head>
@@ -177,9 +180,25 @@ const navType=performance.getEntriesByType('navigation')[0]?.type
 if(!location.hash&&navType!=='back_forward'){
  root.classList.add('opening')
  splash.querySelector('.word').innerHTML=Array.from('nowhere',(c,i)=>'<span style="--n:'+i+'">'+c+'</span>').join('')
- const exit=setTimeout(()=>root.classList.add('leaving'),1800)
- const done=setTimeout(finishIntro,2550)
+ const word=splash.querySelector('.word')
+ const done=setTimeout(finishIntro,4000)
+ const exit=setTimeout(()=>{
+  const brand=document.getElementById('brand')
+  if(!brand)return finishIntro()
+  root.classList.add('leaving')
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+   splash.addEventListener('animationend',e=>{if(e.target===splash)finishIntro()})
+   return
+  }
+  const from=word.getBoundingClientRect(),to=brand.getBoundingClientRect()
+  const flight=word.animate([
+   {transform:'translate(0,0) scale(1)'},
+   {transform:'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+(to.width/from.width)+','+(to.height/from.height)+')'}
+  ],{duration:1100,easing:'cubic-bezier(.68,0,.18,1)',fill:'forwards'})
+  flight.onfinish=finishIntro
+ },1800)
  function finishIntro(){
+  if(!splash.isConnected)return
   clearTimeout(exit);clearTimeout(done)
   root.classList.remove('opening','leaving')
   splash.remove()
@@ -200,7 +219,7 @@ if(!location.hash&&navType!=='back_forward'){
 <div class="scene active"><img src="16.jpg" alt=""></div>
 <div class="scene"><img src="8.jpg" alt=""></div>
 <div class="scene"><img src="13.jpg" alt=""></div>
-<header><h1><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14M-8-18L8 18M-18 8L18-8M-18-8L18 8M-8 18L8-18"/></svg>nowhere</h1>
+<header><h1><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14M-8-18L8 18M-18 8L18-8M-18-8L18 8M-8 18L8-18"/></svg><span id="brand"><span>n</span><span>o</span><span>w</span><span>h</span><span>e</span><span>r</span><span>e</span></span></h1>
 <div class="jump"><a href="#about">Обо мне</a><a href="#cases">Работы</a><a href="#services">Услуги</a></div><div class="tools"><a class="write" href="https://t.me/usemef" target="_blank" rel="noopener noreferrer">Написать ↗</a><button id="motion"><i aria-hidden="true">Ⅱ</i>Выключить анимацию</button></div></header>
 <article><div aria-live="polite" aria-atomic="true"><div class="label">Детейлинг</div><h2>APEX</h2><p>Сайт студии детейлинга. Клиент выбирает услуги и сразу видит смету для своего автомобиля.</p></div>
 <div class="actions"><a class="primary" href="apex.html">Открыть сайт <b>↗</b></a><button class="outline" id="view">Предпросмотр</button></div></article>

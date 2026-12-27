@@ -149,16 +149,22 @@ html.opening{overflow:hidden;background:#050505}
 .opening #intro{position:fixed;inset:0;display:grid;place-items:center;z-index:1000;background:#050505;color:#fafafa;cursor:pointer;isolation:isolate;overflow:hidden}
 .opening main,.opening #story{visibility:hidden}
 .opening:not(.leaving) .scene.active img{animation:none}
-#intro .word{display:flex;font:700 min(20.6vw,46svh)/1.13 Arial,sans-serif;letter-spacing:-.052em;padding:0 .09em .08em 0;overflow:hidden}
+#intro .word{display:flex;font:700 min(17vw,44svh)/1.13 Arial,sans-serif;letter-spacing:-.052em;padding:0 .09em .08em 0;overflow:hidden}
 .word span{display:block;animation:letter-in .88s cubic-bezier(.16,.88,.18,1) both;animation-delay:calc(var(--n)*65ms)}
 @keyframes letter-in{from{transform:translateY(112%) rotate(9deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
 #intro .stroke{position:absolute;bottom:0;height:3px;background:white;width:100%;transform-origin:left;animation:run-line 1.85s linear both}
 @keyframes run-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #intro .skip{position:absolute;bottom:3.5vh;right:5vw;font-size:14px;color:#ccc}
 #brand{display:flex;line-height:1.13;letter-spacing:-.052em;padding:0 .09em .08em 0;color:#fafafa}
-#intro .word{transform-origin:top left;will-change:transform}
+.lockup{display:flex;align-items:center;gap:min(3vw,8svh)}
+#brand-star,.spark{display:flex;flex:none}
+.spark{width:min(14vw,36svh);aspect-ratio:1;animation:light .7s ease-out both}
+.spark .star{width:100%;height:100%;color:#fafafa;animation:turn 25s linear infinite,spinIn 2.9s cubic-bezier(.36,.1,.54,1) both}
+@keyframes spinIn{from{rotate:-180deg}to{rotate:0deg}}
+@keyframes light{from{opacity:0}to{opacity:1}}
+#intro .word,.spark{transform-origin:top left;will-change:transform}
 .opening.leaving main,.opening.leaving #story{visibility:visible}
-.opening #brand{visibility:hidden}
+.opening #brand,.opening #brand-star{visibility:hidden}
 .opening.leaving #intro{animation:unveil 1.05s ease-in-out both}
 .opening.leaving #intro :is(.skip,.stroke){animation:fadeOut .22s ease both}
 @keyframes unveil{0%{background:#050505}100%{background:transparent}}
@@ -166,13 +172,14 @@ html.opening{overflow:hidden;background:#050505}
 @media(prefers-reduced-motion:reduce){
 #intro .word span{animation:appear-soft .65s ease both}
 #intro .stroke{display:none}
-.opening.leaving #brand{visibility:visible}
+.opening.leaving #brand,.opening.leaving #brand-star{visibility:visible}
+.spark .star{animation:none}
 .opening.leaving #intro{animation:appear-soft .75s ease reverse both}
 @keyframes appear-soft{from{opacity:0}to{opacity:1}}
 }
 </style></head>
 <body data-i="0"><div id="intro" role="button" aria-label="Пропустить заставку nowhere" tabindex="0">
-<div class="word" aria-hidden="true"></div><span class="skip">Пропустить　↗</span><div class="stroke"></div>
+<div class="lockup" aria-hidden="true"><div class="spark"><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14M-8-18L8 18M-18 8L18-8M-18-8L18 8M-8 18L8-18"/></svg></div><div class="word"></div></div><span class="skip">Пропустить　↗</span><div class="stroke"></div>
 </div>
 <script>
 const splash=document.getElementById('intro'),root=document.documentElement
@@ -190,16 +197,22 @@ if(!location.hash&&navType!=='back_forward'){
    splash.addEventListener('animationend',e=>{if(e.target===splash)finishIntro()})
    return
   }
-  const from=word.getBoundingClientRect(),to=brand.getBoundingClientRect()
-  const flight=word.animate([
+  function move(el,target){
+   const from=el.getBoundingClientRect(),to=target.getBoundingClientRect()
+   return el.animate([
    {transform:'translate(0,0) scale(1)'},
    {transform:'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+(to.width/from.width)+','+(to.height/from.height)+')'}
   ],{duration:1100,easing:'cubic-bezier(.68,0,.18,1)',fill:'forwards'})
-  flight.onfinish=finishIntro
+  }
+  move(splash.querySelector('.spark'),document.getElementById('brand-star'))
+  move(word,brand).onfinish=finishIntro
  },1800)
  function finishIntro(){
   if(!splash.isConnected)return
   clearTimeout(exit);clearTimeout(done)
+  const spin=splash.querySelector('.star').getAnimations().find(a=>a.animationName==='turn')
+  const headerSpin=document.querySelector('#brand-star .star')?.getAnimations()[0]
+  if(spin&&headerSpin)headerSpin.currentTime=spin.currentTime
   root.classList.remove('opening','leaving')
   splash.remove()
   document.removeEventListener('keydown',skipIntro,true)
@@ -219,7 +232,7 @@ if(!location.hash&&navType!=='back_forward'){
 <div class="scene active"><img src="16.jpg" alt=""></div>
 <div class="scene"><img src="8.jpg" alt=""></div>
 <div class="scene"><img src="13.jpg" alt=""></div>
-<header><h1><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14M-8-18L8 18M-18 8L18-8M-18-8L18 8M-8 18L8-18"/></svg><span id="brand"><span>n</span><span>o</span><span>w</span><span>h</span><span>e</span><span>r</span><span>e</span></span></h1>
+<header><h1><span id="brand-star"><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14M-8-18L8 18M-18 8L18-8M-18-8L18 8M-8 18L8-18"/></svg></span><span id="brand"><span>n</span><span>o</span><span>w</span><span>h</span><span>e</span><span>r</span><span>e</span></span></h1>
 <div class="jump"><a href="#about">Обо мне</a><a href="#cases">Работы</a><a href="#services">Услуги</a></div><div class="tools"><a class="write" href="https://t.me/usemef" target="_blank" rel="noopener noreferrer">Написать ↗</a><button id="motion"><i aria-hidden="true">Ⅱ</i>Выключить анимацию</button></div></header>
 <article><div aria-live="polite" aria-atomic="true"><div class="label">Детейлинг</div><h2>APEX</h2><p>Сайт студии детейлинга. Клиент выбирает услуги и сразу видит смету для своего автомобиля.</p></div>
 <div class="actions"><a class="primary" href="apex.html">Открыть сайт <b>↗</b></a><button class="outline" id="view">Предпросмотр</button></div></article>

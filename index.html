@@ -144,8 +144,59 @@ header h1{font-size:clamp(23px,2.7vw,54px);letter-spacing:-.07em}
 dialog{background:#161616;color:white}
 .modalbar button[aria-pressed=true]{background:white;color:black}
 @media(max-width:740px){main:before{background:linear-gradient(#000e,#0002 20%,#0009 32%,#000b 50%,#030303fa)}header h1{font-size:22px}}
+#intro{display:none}
+html.opening{overflow:hidden;background:#050505}
+.opening #intro{position:fixed;inset:0;display:grid;place-items:center;z-index:1000;background:#050505;color:#fafafa;cursor:pointer;isolation:isolate;overflow:hidden}
+.opening main,.opening #story{visibility:hidden}
+.opening article,.opening .scene.active img{animation:none}
+#intro .word{display:flex;font:700 min(20.6vw,46svh)/1.13 Arial,sans-serif;letter-spacing:-.052em;padding:0 .09em .08em 0;overflow:hidden}
+.word span{display:block;animation:letter-in .88s cubic-bezier(.16,.88,.18,1) both;animation-delay:calc(var(--n)*65ms)}
+@keyframes letter-in{from{transform:translateY(112%) rotate(9deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+#intro .stroke{position:absolute;bottom:0;height:3px;background:white;width:100%;transform-origin:left;animation:run-line 1.85s linear both}
+@keyframes run-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#intro .skip{position:absolute;bottom:3.5vh;right:5vw;font-size:14px;color:#ccc}
+.opening.leaving main,.opening.leaving #story{visibility:visible}
+.opening.leaving #intro{animation:curtain .75s cubic-bezier(.75,0,.2,1) both}
+.opening.leaving .word{animation:shrink .68s cubic-bezier(.6,0,.2,1) both}
+@keyframes curtain{to{clip-path:inset(0 0 100% 0)}from{clip-path:inset(0)}}
+@keyframes shrink{to{transform:scale(.7) translateY(-45%);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+#intro .word span{animation:appear-soft .65s ease both}
+#intro .stroke{display:none}
+.opening.leaving .word{animation:none}
+.opening.leaving #intro{animation:appear-soft .7s ease reverse both}
+@keyframes appear-soft{from{opacity:0}to{opacity:1}}
+}
 </style></head>
-<body data-i="0"><main id="top">
+<body data-i="0"><div id="intro" role="button" aria-label="Пропустить заставку nowhere" tabindex="0">
+<div class="word" aria-hidden="true"></div><span class="skip">Пропустить　↗</span><div class="stroke"></div>
+</div>
+<script>
+const splash=document.getElementById('intro'),root=document.documentElement
+const navType=performance.getEntriesByType('navigation')[0]?.type
+if(!location.hash&&navType!=='back_forward'){
+ root.classList.add('opening')
+ splash.querySelector('.word').innerHTML=Array.from('nowhere',(c,i)=>'<span style="--n:'+i+'">'+c+'</span>').join('')
+ const exit=setTimeout(()=>root.classList.add('leaving'),1800)
+ const done=setTimeout(finishIntro,2550)
+ function finishIntro(){
+  clearTimeout(exit);clearTimeout(done)
+  root.classList.remove('opening','leaving')
+  splash.remove()
+  document.removeEventListener('keydown',skipIntro,true)
+  document.dispatchEvent(new Event('introend'))
+ }
+ function skipIntro(e){
+  if(['Escape','Enter',' ','Tab','ArrowLeft','ArrowRight'].includes(e.key)){
+   if(e.key!=='Tab')e.preventDefault()
+   e.stopImmediatePropagation();finishIntro()
+  }
+ }
+ splash.onclick=finishIntro
+ document.addEventListener('keydown',skipIntro,true)
+}else splash.remove()
+</script>
+<main id="top">
 <div class="scene active"><img src="16.jpg" alt=""></div>
 <div class="scene"><img src="8.jpg" alt=""></div>
 <div class="scene"><img src="13.jpg" alt=""></div>
@@ -229,11 +280,12 @@ function restart(){
  progress=null
  remaining=duration
  track.remove()
- if(off||modal.open||document.hidden||!inView)return
+ if(root.classList.contains("opening")||off||modal.open||document.hidden||!inView)return
  all('nav button')[index].append(track)
  progress=track.firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'forwards',easing:'linear'})
  if(hovered){progress.pause();progress.currentTime=0}else resume()
 }
+document.addEventListener('introend',restart)
 document.addEventListener('visibilitychange',restart)
 modal.addEventListener('close',restart)
 restart()

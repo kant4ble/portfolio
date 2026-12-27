@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Илья / nowhere — дизайн и разработка сайтов</title>
+<meta name="description" content="Портфолио Ильи (nowhere). Лендинги, сайты для экспертов и каталоги. Примеры интерактивных проектов, этапы работы и связь в Telegram."><meta name="robots" content="index,follow">
+<meta property="og:title" content="Илья / nowhere — веб-дизайн и разработка"><meta property="og:description" content="Портфолио, интерактивные концепты и этапы работы."><meta property="og:type" content="website"><style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{background:#101615;color:white;font:16px/1.45 Arial,sans-serif;--accent:#8feeff;--pad:5vw}
+button,a{color:inherit;font:inherit;cursor:pointer;border:none;background:none;text-decoration:none;padding:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;transition:.3s}button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+main{position:relative;isolation:isolate;overflow:hidden;padding:0 var(--pad);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+.scene,.scene img,main:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene{z-index:-3;opacity:0;transition:opacity .85s;overflow:hidden}.scene.active{opacity:1}.scene.active img{animation:drift 14s ease-in-out infinite alternate}
+.scene:last-of-type{background:#ccf945}.scene:last-of-type img{mix-blend-mode:multiply;object-fit:contain;object-position:85%;filter:brightness(1.09)}
+main:before{content:'';z-index:-1;background:linear-gradient(90deg,rgba(4,16,19,.82),rgba(4,16,19,.51) 37%,transparent 82%),linear-gradient(#04121688,transparent 34%,#04121622 57%,#051416ec)}
+@keyframes drift{from{transform:scale(1.01)}to{transform:scale(1.13) translateX(-1%)}}
+header,.line,nav,.tools,.actions,.switch,.foot,.modalbar{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:21px 0;border-bottom:1px solid #fff5}
+h1{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-.05em}
+.star{width:37px;height:37px;color:var(--accent);animation:turn 25s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.tools{font-size:14px;gap:32px}
+#motion,.round{border:1px solid #ffffff85;border-radius:40px;padding:0 18px;gap:10px;background:#07121088}
+#motion:hover,.round:hover,.outline:hover{background:#fff;color:#111}
+#motion i{font-style:normal;font-weight:bold}
+article{padding:6vh 0;animation:lift .9s both}
+@keyframes lift{from{opacity:0;transform:translateY(25px)}}
+.label,.count,.foot,small{font:12px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:.11em}
+.label{display:flex;align-items:center;gap:14px;color:var(--accent);font-weight:bold}.label:before{content:'';width:38px;height:1px;background:currentColor}
+h2{font:normal clamp(90px,13vw,240px)/1.07 Georgia,serif;letter-spacing:-.08em;margin:8px 0 16px -.055em}
+body[data-i="2"] h2{font:bold 12vw/1.14 Arial;letter-spacing:-.075em}
+p{font-size:clamp(17px,1.42vw,29px);max-width:24em;text-wrap:pretty;letter-spacing:-.015em}
+.actions{justify-content:flex-start;margin-top:32px;gap:12px}.actions>*{border-radius:50px;padding:0 25px;min-height:54px;gap:22px}
+.primary{color:#111;background:var(--accent);font-weight:600}.primary:hover{background:white;transform:translateY(-3px)}.primary b{font-size:21px}.outline{border:1px solid #fff9}
+.line{padding-bottom:26px}.switch{gap:10px}.round{width:54px;height:54px;padding:0;font-size:26px}
+nav button{position:relative;width:clamp(110px,11vw,200px);aspect-ratio:1.75;overflow:hidden;border-radius:8px;opacity:.73}
+nav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+nav button:last-child{background:#cbfb40}nav button:last-child img{mix-blend-mode:multiply;object-fit:contain;transform:rotate(22deg) scale(1.55)}
+nav button:hover,nav button[aria-pressed=true]{opacity:1}
+nav button:hover{translate:0 -4px}nav button:hover::after{content:"";position:absolute;inset:0 0 -5px}nav button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:4px}
+nav span{position:absolute;inset:0;display:flex;align-items:end;padding:8px 12px;font-size:14px;background:linear-gradient(transparent 25%,#000b)}
+.count{margin-right:16px;font-size:15px}.foot{border-top:1px solid #fff5;padding:17px 0;color:#fffd;font-size:11px}
+dialog{background:#f5f4ed;color:#141818;border:0;border-radius:16px;width:min(960px,94vw);padding:20px;max-height:93svh}dialog[open]{animation:lift .35s}dialog::backdrop{background:#071112bf;backdrop-filter:blur(8px)}
+.modalbar{flex-wrap:wrap;gap:8px}.modalbar button{padding:0 12px;border-radius:26px}.modalbar button[aria-pressed=true]{background:#161b19;color:white}
+#close{font-size:28px}.preview{display:block;max-width:100%;max-height:57svh;margin:16px auto;object-fit:contain}dialog .primary{padding:0 20px;border-radius:24px;gap:10px}
+html.off *,html.off *:before{animation:none!important;transition:none!important}
+@media(max-width:740px){
+header{padding:12px 0;gap:4px}h1{font-size:18px;gap:6px}.star{width:25px;height:25px}.tools{font-size:12px}#motion{padding:0 10px;gap:6px}.hide{display:none}
+main:before{background:linear-gradient(#06191dd0,#05141522 21%,#05141599 32%,#051415bf 49%,#061519fa)}
+.scene img{object-position:65%}.scene:last-of-type img{height:60%;object-position:center}
+article{padding:16svh 0 5svh}h2,body[data-i="2"] h2{font-size:27vw}.label{font-size:10px}p{font-size:16px;max-width:21em}
+.actions{margin-top:22px;gap:8px}.actions>*{padding:0 14px;gap:8px;font-size:14px;min-height:48px}
+.line{flex-direction:column;gap:20px;padding:6px 0 14px}nav{width:100%;gap:13px}nav button{width:31%;aspect-ratio:1.42}nav span{font-size:12px;padding:6px}
+.switch{width:100%}.round{width:46px;height:46px}.count{margin-right:auto}.foot{font-size:9px;letter-spacing:.05em;padding:12px 0}
+dialog{padding:12px}.modalbar{font-size:13px}.modalbar button{padding:0 8px}
+}
+nav{padding-bottom:14px}
+nav button{overflow:visible}
+nav img,nav span{border-radius:inherit}
+nav button:last-child img{transform:none;object-fit:cover;object-position:50% 45%}
+.track{position:absolute;inset:auto 0 -17px;height:4px;border-radius:4px;background:#ffffff54;overflow:hidden;pointer-events:none}
+.track i{display:block;height:100%;background:var(--accent);border-radius:inherit;transform-origin:left;transform:scaleX(0)}
+.write{background:var(--accent);color:#111;padding:0 24px;font-weight:bold;border-radius:28px}.write:hover{background:white}
+.scene:last-of-type img{mix-blend-mode:normal;filter:none;object-fit:cover;object-position:50% 64%;height:100%}
+.scene:nth-child(2) img{object-position:center 31%}
+nav button:last-child img{mix-blend-mode:normal}
+body[data-i="0"] h2{font:bold italic 13vw/.98 Arial;letter-spacing:-.08em}
+body[data-i="1"] h2{font-size:13vw}
+body[data-i="2"] h2{font:bold italic 14vw/.94 Georgia;letter-spacing:-.1em}
+@media(min-width:741px){.scene:nth-child(2),.scene:last-of-type{background:#121a1c}.scene:nth-child(2) img,.scene:last-of-type img{left:auto;width:64%;mask-image:linear-gradient(90deg,transparent,#000 29%)}.scene:first-child img{object-position:50% 58%}}
+@media(max-width:740px){header{flex-wrap:wrap;gap:6px}.tools{gap:6px}.write{padding:0 13px}#motion{font-size:0;gap:0;min-width:44px}#motion i{font-size:16px}body[data-i] h2{font-size:25vw}.scene:first-child img{object-position:76% 50%}.scene:nth-child(2) img{object-position:50% 20%}.scene:last-of-type img{object-position:50% 76%}}
+html:not(.off){scroll-behavior:smooth}
+.jump{display:flex;gap:2vw;font-size:14px}.jump a:hover,.foot a:hover{color:var(--accent)}
+.foot a{min-height:44px}.foot{padding-block:3px}
+#story{background:#f5f4ed;color:#142222;--blue:#8feeff}
+#story section,#story footer{padding:7vw var(--pad)}
+#story h2{font:500 clamp(42px,6.1vw,110px)/1.01 Arial;letter-spacing:-.067em;margin:0 0 36px}
+#story p{max-width:38em;font:normal clamp(17px,1.52vw,28px)/1.45 Arial;letter-spacing:-.018em}
+#story p+p{margin-top:16px}
+.chap{display:flex;align-items:center;gap:14px;font:13px monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:36px}
+.chap:before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor}
+.bio{display:grid;grid-template-columns:1fr 2.2fr;gap:5vw}
+#story .monogram{width:100%;aspect-ratio:1;display:grid;place-items:center;position:relative;background:#122626;border-radius:50%;color:var(--blue)}
+.monogram svg{position:absolute;width:96%;height:96%;animation:turn 40s linear infinite}
+.monogram b{font:italic 10vw Georgia;letter-spacing:-.08em}
+#story .examples{background:#0b1718;color:#f5f4ed}
+.examples .chap{color:var(--blue)}
+.work{display:grid;grid-template-columns:1.55fr 1fr;gap:6vw;align-items:center;border-top:1px solid #fff3;padding:4vw 0}
+.work:nth-of-type(even){grid-template-columns:1fr 1.55fr}
+.work:nth-of-type(even) .shot{order:1}
+.shot{display:block;position:relative;overflow:hidden;border-radius:8px}
+.shot img{display:block;width:100%;height:auto;transition:transform .65s}.shot:hover img{transform:scale(1.05)}
+#story h3{font-size:clamp(35px,4.2vw,80px);margin:0 0 15px;letter-spacing:-.055em;font-weight:500;line-height:1}
+#story .work p{color:#d1dada;font-size:clamp(16px,1.3vw,22px)}
+.textlink{margin-top:18px;border-bottom:1px solid;gap:18px}.examples .textlink{color:var(--blue)}
+#story details{border-top:1px solid #14222255;padding:16px 0}
+#story summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:clamp(20px,2.4vw,48px);letter-spacing:-.035em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:28px}details[open] summary:after{content:'−'}
+#story details p{padding:12px 0 20px}
+#story .steps{padding-top:0}
+#story ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+#story li{border-top:1px solid;padding-top:24px}
+#story li b{font-size:24px;letter-spacing:-.04em}
+#story li p{font-size:18px;margin-top:12px}
+#story footer{background:var(--blue)}
+#story footer a:first-of-type{background:#0b1718;color:white;border-radius:60px;padding:18px 30px;margin:32px 0;gap:25px}
+#story footer a:first-of-type:hover{transform:translateY(-4px)}
+.bottomline{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #0006;padding-top:14px}
+@media(max-width:1050px){.jump{display:none}}
+@media(max-width:740px){#story section,#story footer{padding-block:58px}.bio,.work,.work:nth-of-type(even),#story ol{grid-template-columns:1fr;gap:24px}.work{padding:32px 0}.work:nth-of-type(even) .shot{order:0}#story .monogram{width:145px}.monogram b{font-size:62px}#story h2{font-size:clamp(34px,9vw,54px);margin-bottom:20px}.chap{margin-bottom:22px}.bottomline{font-size:14px}}
+</style></head>
+<body data-i="0"><main id="top">
+<div class="scene active"><img src="16.jpg" alt=""></div>
+<div class="scene"><img src="8.jpg" alt=""></div>
+<div class="scene"><img src="13.jpg" alt=""></div>
+<header><h1><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14M-8-18L8 18M-18 8L18-8M-18-8L18 8M-8 18L8-18"/></svg>nowhere</h1>
+<div class="jump"><a href="#about">Обо мне</a><a href="#cases">Работы</a><a href="#services">Услуги</a></div><div class="tools"><a class="write" href="https://t.me/usemef" target="_blank" rel="noopener noreferrer">Написать ↗</a><button id="motion"><i aria-hidden="true">Ⅱ</i>Выключить анимацию</button></div></header>
+<article><div aria-live="polite" aria-atomic="true"><div class="label">Детейлинг</div><h2>APEX</h2><p>Сайт студии детейлинга. Клиент выбирает услуги и сразу видит смету для своего автомобиля.</p></div>
+<div class="actions"><a class="primary" href="apex.html">Открыть сайт <b>↗</b></a><button class="outline" id="view">Предпросмотр</button></div></article>
+<section aria-label="Выбор работы"><div class="line"><nav aria-label="Проекты">
+<button aria-pressed="true"><img src="16.jpg" alt=""><span>APEX</span></button>
+<button aria-pressed="false"><img src="8.jpg" alt=""><span>MUSE</span></button>
+<button aria-pressed="false"><img src="13.jpg" alt=""><span>Mio!</span></button>
+</nav><div class="switch"><span class="count">01 / 03</span><button class="round" id="prev" aria-label="Предыдущий проект">←</button><button class="round" id="next" aria-label="Следующий проект">→</button></div></div>
+<div class="foot"><span>Дизайн и разработка сайтов</span><a href="#about">Обо мне ↓</a></div></section>
+</main><div id="story">
+<section class="bio" id="about">
+<div><div class="chap">01 / Обо мне</div>
+<div class="monogram" aria-hidden="true"><svg viewBox="0 0 240 240"><defs><path id="ring" d="M120 120m-98 0a98 98 0 1 1 196 0a98 98 0 1 1 -196 0"/></defs><text font-size="12" font-family="monospace" fill="currentColor"><textPath href="#ring" textLength="608">WEB DESIGN　✳　DEVELOPMENT　✳　WEB DESIGN　✳　DEVELOPMENT　✳　</textPath></text></svg><b>n✳</b></div></div>
+<div><h2>Привет, я Илья.<br>В сети — nowhere.</h2>
+<p>Я занимаюсь веб-дизайном и разработкой. Собираю страницы от первого эскиза до работающего сайта, делаю анимации и проверяю, удобно ли пользоваться сайтом с телефона.</p><p>Мне нравится, когда сайт помогает человеку принять решение. В студии детейлинга хочется сразу узнать цену, а в магазине одежды — рассмотреть образ и выбрать размер.</p>
+<p>Поэтому начинаю с вопроса о вашем клиенте. Что ему нужно понять, увидеть или попробовать, прежде чем он решится написать вам? От этого зависят и структура страницы, и фотографии, и то, где появится первая кнопка.</p>
+<a class="textlink" href="#services">Что можно заказать ↓</a></div>
+</section>
+<section class="examples" id="cases"><div class="chap">02 / Концепты</div><h2>Три задачи для сайта</h2>
+<div class="work"><a class="shot" href="apex.html"><img loading="lazy" width="1440" height="900" src="apex1440.jpg" alt="Открыть APEX"></a><div><h3>APEX</h3><p>Сколько обойдётся уход за машиной? В калькуляторе можно выбрать кузов, добавить полировку и сразу увидеть, как изменилась смета.</p><a class="textlink" href="apex.html#calc">Рассчитать стоимость ↗</a></div></div>
+<div class="work"><a class="shot" href="muse.html"><img loading="lazy" width="1440" height="900" src="muse1440.jpg" alt="Открыть MUSE"></a><div><h3>MUSE</h3><p>В центре внимания — одежда. Из лукбука можно перейти прямо к вещам, выбрать размер и собрать комплект в демо-корзине.</p><a class="textlink" href="muse.html#looks">Смотреть коллекцию ↗</a></div></div>
+<div class="work"><a class="shot" href="mio.html"><img loading="lazy" width="1440" height="900" src="mio1440.jpg" alt="Открыть Mio!"></a><div><h3>Mio!</h3><p>Как показать всё меню в одном рожке? В конструкторе можно сочетать вкусы, менять топинг и видеть свой десерт ещё до заказа.</p><a class="textlink" href="mio.html#mix">Собрать десерт ↗</a></div></div>
+</section>
+<section id="services"><div class="chap">03 / Услуги</div><h2>Что можно заказать</h2>
+<details open><summary>Лендинг для услуги или продукта</summary><p>Соберу на одной странице предложение, примеры, ответы на вопросы и удобный способ оставить заявку. Если цена зависит от нескольких условий, добавлю калькулятор.</p></details>
+<details><summary>Личный сайт или портфолио</summary><p>Помогу отобрать работы, выстроить рассказ о вас и показать детали каждого проекта. Посетитель сможет сразу перейти из кейса в переписку.</p></details>
+<details><summary>Витрина или каталог</summary><p>Спроектирую карточки, выбор вариантов и корзину. Если нужны оплата, доставка или интеграция со складом, обсудим их отдельно до оценки проекта.</p></details>
+<details><summary>Стоимость и сроки</summary><p>Для оценки мне нужны список страниц, желаемые функции и дата запуска. Можно начать с короткого описания идеи и пары ссылок на сайты, которые вам нравятся.</p></details>
+</section>
+<section class="steps"><div class="chap">04 / Процесс</div><h2>Как будем работать</h2>
+<ol><li><b>01　Знакомство</b><p>Обсудим задачу, аудиторию и материалы. Согласуем объём работы, сроки и стоимость.</p></li><li><b>02　Дизайн</b><p>Покажу структуру и первый экран. После обратной связи соберу остальные страницы и мобильную версию.</p></li><li><b>03　Запуск</b><p>Проверю кнопки, ссылки и ключевые сценарии. Согласуем публикацию и передачу файлов.</p></li></ol></section>
+<footer id="contact"><div class="chap">05 / Контакты</div><h2>Какой сайт вам нужен?</h2><p>Расскажите в Telegram, чем вы занимаетесь и что посетитель должен сделать на сайте. Можно своими словами, без готового ТЗ.</p>
+<a href="https://t.me/usemef" target="_blank" rel="noopener noreferrer">Написать @usemef ↗</a>
+<div class="bottomline"><span>Илья / nowhere · Веб-дизайн</span><a href="#top">Наверх ↑</a></div></footer>
+</div>
+
+<dialog aria-label="Предпросмотр сайта"><div class="modalbar"><div><button id="desktop" aria-pressed="true">Компьютер</button><button id="phone" aria-pressed="false">Телефон</button></div><button id="close" aria-label="Закрыть">×</button></div>
+<img class="preview" alt=""><div class="modalbar"><strong></strong><a class="primary" href="apex.html">Открыть сайт ↗</a></div></dialog>
+<script>
+const data=[
+['apex','APEX','Детейлинг',document.querySelector('p').textContent,'#8feeff'],
+['muse','MUSE','Интернет-магазин','Интерактивный лукбук. От первого образа до выбора размера и добавления в сумку.','#ffd3bf'],
+['mio','Mio!','Джелатерия','Конструктор джелато. Каждый выбранный вкус добавляет шарик в рожок и меняет цену.','#ffdd8e']]
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],modal=q('dialog')
+let index=0,off=false,start
+const duration=5000,track=document.createElement('div')
+track.className='track'
+track.setAttribute('aria-hidden','true')
+track.innerHTML='<i></i>'
+let inView=true
+let timer,progress,started,remaining=duration,hovered=false
+function resume(){
+ if(!progress||hovered)return
+ started=performance.now()
+ progress.play()
+ timer=setTimeout(()=>select(index+1),remaining)
+}
+all('nav button').forEach(button=>{
+ button.addEventListener('pointerenter',e=>{
+  if(e.pointerType!=='mouse'||hovered)return
+  hovered=true
+  if(!progress)return
+  clearTimeout(timer)
+  remaining=Math.max(0,remaining-(performance.now()-started))
+  progress.pause()
+  progress.currentTime=duration-remaining
+ })
+ button.addEventListener('pointerleave',e=>{
+  if(e.pointerType!=='mouse'||!hovered)return
+  hovered=false
+  resume()
+ })
+})
+function restart(){
+ clearTimeout(timer)
+ progress?.cancel()
+ progress=null
+ remaining=duration
+ track.remove()
+ if(off||modal.open||document.hidden||!inView)return
+ all('nav button')[index].append(track)
+ progress=track.firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'forwards',easing:'linear'})
+ if(hovered){progress.pause();progress.currentTime=0}else resume()
+}
+document.addEventListener('visibilitychange',restart)
+modal.addEventListener('close',restart)
+restart()
+function select(i){
+ index=(i+3)%3
+ restart()
+ const [file,name,type,desc,color]=data[index]
+ document.body.dataset.i=index
+ document.body.style.setProperty('--accent',color)
+ all('.scene').forEach((el,k)=>el.classList.toggle('active',k===index))
+ all('nav button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===index)))
+ q('h2').textContent=name;q('.label').textContent=type;q('p').textContent=desc
+ q('.count').textContent='0'+(index+1)+' / 03'
+ all('a.primary').forEach(a=>a.href=file+'.html')
+ if(!off)q('article').animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:500,easing:'ease-out'})
+}
+all('nav button').forEach((el,i)=>el.onclick=()=>select(i))
+q('#prev').onclick=()=>select(index-1);q('#next').onclick=()=>select(index+1)
+q('#motion').onclick=()=>{
+ off=!off;document.documentElement.classList.toggle('off',off)
+ restart()
+ if(off)document.getAnimations().forEach(a=>a.cancel())
+ q('#motion').innerHTML=off?'<i aria-hidden="true">▶</i>Включить анимацию':'<i aria-hidden="true">Ⅱ</i>Выключить анимацию'
+}
+function preview(phone){
+ const [file,name]=data[index]
+ q('.preview').src=file+(phone?'390':'1440')+'.jpg'
+ q('.preview').alt=name+(phone?' на телефоне':' на компьютере')
+ q('strong').textContent=name
+ q('#phone').setAttribute('aria-pressed',String(phone))
+ q('#desktop').setAttribute('aria-pressed',String(!phone))
+}
+q('#view').onclick=()=>{preview(innerWidth<680);modal.showModal();restart()}
+q('#close').onclick=()=>modal.close()
+q('#phone').onclick=()=>preview(true);q('#desktop').onclick=()=>preview(false)
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ if(modal.open)preview(e.key==='ArrowRight')
+ else select(index+(e.key==='ArrowRight'?1:-1))
+}
+q('main').ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+q('main').ontouchend=e=>{
+ if(!start)return
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+ if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))select(index+(dx<0?1:-1))
+ start=null
+}
+new IntersectionObserver(([entry])=>{
+ if(inView!==entry.isIntersecting){inView=entry.isIntersecting;restart()}
+}).observe(q('main'))
+const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(!e.isIntersecting)return
+ if(!off)e.target.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:600,easing:'ease-out'})
+ reveal.unobserve(e.target)
+}))
+all('#story .work,#story li,#story h2').forEach(el=>reveal.observe(el))
+</script></body></html>
